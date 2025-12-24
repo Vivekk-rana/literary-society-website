@@ -1,0 +1,38 @@
+# Project Architecture Rules
+
+## 1. Application Root
+- `ApplicationRoot` bootstraps the app only
+- No UI or logic allowed
+
+## 2. Routing
+- All routes live in `AppRouter`
+- Pages are mounted via layouts
+
+## 3. Layouts
+- Layouts define structure only
+- No styling, no business logic
+
+## 4. Pages
+- Pages compose sections
+- No reusable UI components directly
+
+## 5. Components
+- Components are reusable UI blocks
+- No routing, no API calls
+
+## 6. Sections
+- Sections are page-specific compositions
+- Sections may use components
+
+## 7. Styling
+- Tailwind only
+- No inline styles
+- No CSS modules
+
+## 8. Imports
+- Always use `@/` alias
+- No relative imports beyond one level
+
+## 9. Naming
+- PascalCase for components
+- Clear semantic names

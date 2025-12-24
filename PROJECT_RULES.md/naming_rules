@@ -1,0 +1,8 @@
+## Naming Conventions
+
+- Components: PascalCase (`ApplicationRoot`, `Navbar`)
+- Pages: `SomethingPage.tsx`
+- Sections: `SomethingSection.tsx`
+- Hooks: `useSomething.ts`
+- Utilities: camelCase exports
+- No generic names (`App`, `Index`, `Test`, `Demo`)

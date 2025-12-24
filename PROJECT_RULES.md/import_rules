@@ -1,0 +1,7 @@
+## Import Rules
+
+- Always use `@/` for imports from `src/`
+- Relative imports allowed only for same-folder files
+- Never use `../../` paths
+- Asset imports must use `@/assets`
+- App shell imports must come from `@/app`
