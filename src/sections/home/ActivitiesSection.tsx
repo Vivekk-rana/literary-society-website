@@ -1,44 +1,99 @@
+import {
+  BookOpen,
+  MessageCircle,
+  Mic,
+  PenTool,
+  BookMarked,
+  Award,
+} from "lucide-react";
+import { motion } from "framer-motion";
+import ScrollReveal from "@/components/animations/ScrollReveal";
+
+const activities = [
+  {
+    icon: BookOpen,
+    title: "Reading Sessions",
+    description:
+      "Curated book discussions exploring diverse genres and literary movements.",
+  },
+  {
+    icon: MessageCircle,
+    title: "Literary Debates",
+    description:
+      "Engaging debates on themes, authors, and contemporary literary issues.",
+  },
+  {
+    icon: Mic,
+    title: "Open Mic Nights",
+    description:
+      "Platform for poetry recitals, storytelling, and creative performances.",
+  },
+  {
+    icon: PenTool,
+    title: "Creative Writing",
+    description:
+      "Workshops and sessions to hone writing skills across various forms.",
+  },
+  {
+    icon: BookMarked,
+    title: "Book Club",
+    description:
+      "Monthly book selections with thoughtful group discussions and reviews.",
+  },
+  {
+    icon: Award,
+    title: "Literary Events",
+    description:
+      "Organizing competitions, festivals, and cultural literary celebrations.",
+  },
+];
+
 const ActivitiesSection = () => {
   return (
-    <section className="bg-background">
-      <div className="container py-section">
-        <h2 className="text-2xl font-heading font-semibold sm:text-3xl">
-          Our Activities
-        </h2>
+    <section id="activities" className="bg-background py-section">
+      <div className="container">
 
-        <p className="mt-4 max-w-2xl text-muted">
-          We organise a variety of literary and intellectual activities that
-          encourage participation, creativity, and dialogue.
-        </p>
-
-        <div className="mt-8 space-y-4">
-          <div>
-            <h3 className="text-lg font-medium text-text">
-              Writing Sessions
-            </h3>
-            <p className="mt-1 text-muted">
-              Regular writing practices, prompts, and peer discussions.
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-lg font-medium text-text">
-              Reading Circles
-            </h3>
-            <p className="mt-1 text-muted">
-              Group readings followed by open discussions and interpretations.
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-lg font-medium text-text">
-              Debates & Open Mics
-            </h3>
-            <p className="mt-1 text-muted">
-              Platforms for structured debates, poetry recitals, and spoken word.
-            </p>
-          </div>
+        {/* Heading */}
+        <div className="mx-auto mb-16 max-w-3xl text-center">
+          <h2 className="font-heading text-3xl font-bold sm:text-4xl">
+            Our Activities
+          </h2>
+          <p className="mt-4 text-muted leading-relaxed">
+            From intimate reading circles to vibrant literary festivals, we offer
+            diverse opportunities to engage with literature and express your
+            creativity.
+          </p>
         </div>
+
+        {/* Grid */}
+        <div className="mx-auto grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {activities.map((activity, index) => {
+            const Icon = activity.icon;
+
+            return (
+              <ScrollReveal key={activity.title} delay={index * 0.1}>
+                <motion.div
+                  className="rounded-xl border border-border bg-surface p-6 transition-shadow hover:shadow-lg"
+                  whileHover={{ y: -6 }}
+                  transition={{ type: "spring", stiffness: 300 }}
+                >
+                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
+                    <Icon className="h-5 w-5 text-primary" />
+                  </div>
+
+                  <h3 className="mb-2 font-heading text-lg font-semibold">
+                    {activity.title}
+                  </h3>
+
+                  <p className="text-sm text-muted leading-relaxed">
+                    {activity.description}
+                  </p>
+                </motion.div>
+              </ScrollReveal>
+            );
+          })}
+        </div>
+
       </div>
     </section>
   );
